@@ -1,0 +1,165 @@
+<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Jazz 101 · 練習室</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:3vw;background:#101312;color:#f4f1e8;font:15px system-ui;--g:#bef39a;accent-color:var(--g)}header,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between;padding-bottom:22px}b{font:italic bold 28px Georgia;color:var(--g)}small,p{color:#acb6af;line-height:1.65}main{display:grid;grid-template-columns:1.75fr 1fr;gap:20px}section{background:#1b201f;border:1px solid #333937;border-radius:20px;padding:18px;min-width:0}button,label,select,input[type=text]{font:inherit;color:inherit;background:#2c3431;border:1px solid #404844;border-radius:10px;padding:10px;cursor:pointer}button:hover,label:hover{border-color:var(--g)}.on,label{background:var(--g);color:#132614}video{width:100%;display:block;background:black;aspect-ratio:4/3;border-radius:12px}input[type=range]{width:100%;margin:14px 0;cursor:pointer}h2{font-size:19px;margin:0 0 15px;overflow-wrap:anywhere}hr{border:0;border-top:1px solid #39403e;margin:20px 0}#list{display:flex;gap:8px;overflow:auto;padding-bottom:15px}#list button{white-space:nowrap;max-width:270px;overflow:hidden;text-overflow:ellipsis}.mix{display:grid;grid-template-columns:82px 1fr 47px;gap:8px;align-items:center}.mix input{min-width:0}output{text-align:right;color:var(--g)}#marks button{margin:3px;font-size:14px}#status{color:#fbc576}#clock{font:14px monospace;margin-left:auto}#note{width:130px}#marks{max-height:180px;overflow:auto} @media(max-width:760px){main{display:block}section{padding:12px;margin-bottom:12px}header{padding:12px 0}button,select{padding:8px}.row{gap:6px}#clock{font-size:12px}}
+</style>
+<header><div><b><a href="./index.html">← Score Hub</a></b>　練習室</div><label>＋ 匯入影片<input type=file multiple hidden accept="video/*,audio/*" id=file></label></header>
+<style>
+#lab{margin-bottom:20px;line-height:1.6}#lab h1{font:italic bold 34px Georgia;margin:6px 0 14px}#lab h3{margin:16px 0 8px}#lab button,#lab select{padding:8px}#lab em{color:#ffc27f;font-style:normal}#lab strong{color:var(--g)}#grid{display:grid;gap:2px;text-align:center;margin:12px 0;align-items:center}#grid div{background:linear-gradient(transparent 48%,#59605d 49% 51%,transparent 52%);border-right:1px solid #59605d;height:35px}#grid button{font:bold 13px system-ui;padding:0;width:32px;height:32px;border-radius:50%}.root{background:#ffc27f;color:#181a18}.split{display:grid;grid-template-columns:1.6fr 1fr;gap:24px}#bars{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}#bars div{background:#111614;padding:9px;border-radius:9px;font-size:14px}#bars .lit{outline:1px solid var(--g)}#lab input[type=checkbox]{margin:8px}#lab small{display:block}#log{white-space:pre-line}#wheel{position:relative;width:222px;height:222px;margin:auto;background:radial-gradient(circle,#101513 54%,#536054 55%,transparent 56%)}#wheel button,#wheel b{position:absolute;transform:translate(-50%,-50%);min-width:36px;text-align:center} @media(max-width:760px){.split{display:block}#lab{padding:11px}#grid button{width:29px;height:29px;font-size:12px}}
+</style>
+<section id=lab>
+<small>JIMFRAME　 /　 GUITAR STUDIES　　01</small><h1>Shapes to Jazz</h1>
+<div class=split><div>
+<div class=row><select id=key></select><select id=shape></select><select id=tune><option>標準調弦</option><option>全四度</option></select><button id=deg>音名 ⇄ 級數</button></div>
+<h3 id=caption></h3><div id=grid></div>
+<small><em>● 根音</em>　<strong>● 和弦音</strong>　灰色為其餘音階音。上方是第 1 弦，點音試聽。</small>
+<p id=grip></p>
+<div class=row><select id=mode></select><button id=hear>▶ 聽調式</button></div><p id=scale></p>
+</div><div><div id=wheel></div><small style="text-align:center">順時針上五度 · 逆時針上四度</small><p id=family></p></div></div>
+<hr><div class=split><div>
+<h3>02　爵士 ii–V–I ｜ 四小節循環</h3>
+<div class=row><select id=lick><option>01　七和弦分解</option><option>02　三七音引導</option><option>03　半音包圍</option></select><select id=backing><option>示範＋伴奏</option><option>純伴奏</option></select></div>
+<div id=bars></div><small id=tip></small>
+<div class=row><button class=on id=go>▶ 循環</button><button id=halt>■ 停止</button><span id=bpm></span></div><input type=range id=tempo min=45 max=150 value=65>
+<small>4/4，每音一拍。下排為弦／格，四拍預備後進入。樂句固定採所選大調，與上方調式試聽獨立。</small>
+</div><div><h3>03　今日練習 ｜ 20 分鐘</h3>
+<div id=tasks></div><p><button id=save>記下這次練習</button></p><small id=log></small></div></div>
+<hr><details><summary>四週進度與影片練法</summary>
+<p>第 1 週｜標準調弦，每天一型。固定 C 大調，依 C → A → G → E → D 找到同一個 C。先彈根音，再分組彈三條相鄰弦，最後連接兩型的共同音。跨過 12 格時可加 12 格接續。</p>
+<p>第 2 週｜五度圈逆行 C → F → B♭ → E♭。每天把第一句移一調，先唱根音，再彈 3、7 音。大調 ii、V、I 分別可用 Dorian、Mixolydian、Ionian，共用母大調音。試聽時要把主音切到對應和弦根音。</p>
+<p>第 3 週｜固定 D，交替 Dorian 與 Aeolian，聽 B 和 B♭。再固定 G，交替 Ionian 與 Mixolydian，聽 F♯ 和 F。用同一節奏造兩句，每句都碰到差異音。</p>
+<p>第 4 週｜用純伴奏彈第二、三句。第二輪保留第一拍，改寫後三拍。最後到下方選 Valles，循環兩小節，關掉主旋律，模仿它的節奏。原曲為 2/4，這裡的四拍練習需重新分句。</p>
+<p>影片對照｜先匯入舊面板，再選「全四度」，約 0:35 看調弦，1:05 看指法移動。標準調弦 G 到 B 是大三度，跨到 B 弦時，同一圖形需向琴橋補一格。切到全四度後，第 2、1 弦升半音，同音退一格。先用指板比較即可。</p>
+</details></section>
+<h2>04　影片拆句與分軌</h2><p>可直接匯入本機音訊、影片。載入 Jazz101.html 或 Jim_CAGED.html 可還原 Valles 三軌、Lick #183 等原有素材。檔案僅在本機讀取，重整後需重選。</p><label>載入舊面板<input hidden type=file id=old accept=".html"></label><div id=list></div>
+<main><section><video playsinline preload=auto id=v></video><input id=seek aria-label=進度 type=range step=.01 value=0><div class=row><button id=play class=on>▶ 播放</button><button id=back>−3 秒</button><select id=speed aria-label=速度><option>0.5</option><option>0.75</option><option selected value=1>1×</option><option>1.25</option><option>1.5</option></select><span id=clock></span></div><hr><div class=row><button id=aa>設 A</button><button id=bb>設 B</button><button id=loop>循環</button><button id=clear>清除</button></div><p id=status></p></section>
+<section><h2 id=title></h2><small id=info></small><hr><h2>混音</h2><div id=mix></div><div class=row id=presets><button id=minus>純伴奏</button><button id=full>恢復合奏</button></div><hr><h2>和弦標記</h2><div class=row><input id=note type=text placeholder="例如 D7alt" maxlength=24><button id=add>＋ 記下此刻</button></div><p>點標記跳轉，按 × 移除。</p><div id=marks></div><hr><small>可拖入多支影片。匯入素材只在本機播放，重整後需重新選檔。一般影片可調原聲，未自動分軌或抓譜。</small></section></main>
+<script>
+const audioFiles={'lead': '', 'keys': '', 'bass': ''};const $=id=>document.getElementById(id),v=$('v'),stems=['lead','keys','bass'].map(n=>new Audio(audioFiles[n])),items=[['請先匯入影片','']],fmt=t=>Math.floor(t/60)+':'+(t%60).toFixed(1).padStart(4,'0')
+let idx,tracks,a,b,looping=false,ctx,gains,marks
+function button(id,t,fn){let el=document.createElement('button');el.textContent=t;el.onclick=fn;$(id).append(el);return el}
+function pause(){[v,...stems].forEach(t=>t.pause());$('play').textContent='▶ 播放'}
+function jump(t){tracks.forEach(x=>x.currentTime=Math.max(0,t))}
+function mix(vol){items[idx].vol=vol;$('mix').replaceChildren();tracks.forEach((t,i)=>{if(!idx&&!i)return
+let el=document.createElement('div');el.className='mix';let name=idx?'影片原聲':['','主旋律','和弦','Bass'][i];el.innerHTML='<span>'+name+'</span><input type=range aria-label="'+name+'"><output></output>';let r=el.children[1];r.value=vol[i];r.oninput=()=>{vol[i]=+r.value;el.lastChild.textContent=r.value+'%';if(gains)gains[i].gain.value=r.value/145;else t.volume=r.value/145};r.oninput();$('mix').append(el)})}
+function select(i){pause();idx=i;let it=items[i];tracks=i?[v]:[v,...stems];if(it[1])v.src=it[1];else v.removeAttribute('src');$('title').textContent=it[0];$('list').replaceChildren();items.forEach(([name],j)=>{if(j||items[0][1])button('list',name,()=>select(j)).className=i===j?'on':''});$('info').textContent=i?'原聲模式':'90 BPM  ·  2/4  ·  三軌合奏';$('presets').style.display=i?'none':'flex';$('clear').click();$('status').textContent='';mix(it.vol||(i?[100]:[0,78,96,72]));marks=it.marks??=[];render()}
+$('play').onclick=async()=>{if(!items[idx][1])return $('file').click();if(!v.paused)return pause()
+if(!ctx){ctx=new AudioContext();gains=[v,...stems].map(t=>{t.volume=1;let g=ctx.createGain();ctx.createMediaElementSource(t).connect(g).connect(ctx.destination);return g});mix(items[idx].vol)}
+ctx.resume();if(v.ended||looping&&(v.currentTime<a||v.currentTime>=b))jump(looping?a:0)
+try{await Promise.all(tracks.map(t=>{t.playbackRate=+$('speed').value;if(t!==v)t.currentTime=v.currentTime;return t.play()}));$('play').textContent='Ⅱ 暫停';$('status').textContent=''}catch{pause();$('status').textContent='播放失敗，請使用 Chrome 與 MP4（H.264 / AAC）。'}}
+$('speed').onchange=e=>tracks.forEach(t=>t.playbackRate=+e.target.value)
+$('seek').oninput=e=>jump(+e.target.value);$('back').onclick=()=>jump(v.currentTime-3)
+$('aa').onclick=()=>{a=v.currentTime;$('aa').textContent='A '+fmt(a);if(b<=a){b=null;$('bb').textContent='設 B';setLoop(false)}}
+$('bb').onclick=()=>{a??=0;if(v.currentTime<=a+.15)return $('status').textContent='請把 B 設在 A 之後';b=v.currentTime;$('bb').textContent='B '+fmt(b);setLoop(true);jump(a)}
+function setLoop(x){looping=x;$('loop').className=x?'on':'';$('status').textContent=''}
+$('loop').onclick=()=>{if(!b){a??=0;b=v.duration||0;if(b<=a){b=null;return}}setLoop(!looping)}
+$('clear').onclick=()=>{a=b=null;setLoop(false);$('aa').textContent='設 A';$('bb').textContent='設 B'}
+v.onended=()=>{pause();if(looping){jump(a);$('play').click()}}
+v.onerror=()=>$('status').textContent='無法讀取，請換用 H.264 MP4。'
+function tick(){let t=v.currentTime,d=v.duration||0;if(looping&&!v.paused&&t>=b)jump(a)
+$('seek').max=d;$('seek').value=t;$('clock').textContent=fmt(t)+' / '+fmt(d)
+if(!idx&&!v.paused&&!v.seeking)for(let s of stems)if(!s.seeking&&Math.abs(s.currentTime-t)>.115)s.currentTime=t
+requestAnimationFrame(tick)}
+$('minus').onclick=()=>mix([0,0,100,80]);$('full').onclick=()=>mix([0,78,96,72])
+function render(){$('marks').replaceChildren();marks.sort((a,b)=>a[0]-b[0]).forEach(([t,n],i)=>{button('marks',fmt(t)+' '+n,()=>jump(t));button('marks','×',()=>{marks.splice(i,1);render()})})}
+$('add').onclick=()=>{if($('note').value.trim())marks.push([v.currentTime,$('note').value]);$('note').value='';render()}
+function load(fs){let i=items.length;for(let f of fs)items.push([f.name,URL.createObjectURL(f)]);if(items.length>i)select(i)}
+$('file').onchange=e=>{load(e.target.files);e.target.value=''};ondragover=e=>e.preventDefault();ondrop=e=>{e.preventDefault();load(e.dataTransfer.files)}
+$('old').onchange=async e=>{
+const file=e.target.files[0];if(!file)return
+const raw=await file.text(), media=raw.match(/data:video\/mp4;base64,[a-zA-Z0-9+/=]+/g)||[],aud=raw.match(/data:audio\/mpeg;base64,[a-zA-Z0-9+/=]+/g)||[]
+if(media.length<2||aud.length!==3)return $('status').textContent='請選擇原版 Jazz101.html 或 Jim_CAGED.html'
+pause();aud.forEach((u,i)=>stems[i].src=u)
+items.splice(0,items.length,...media.map((u,i)=>[['A la mujer de mis valles','Jazz lick #183','全四度'][i]||'影片',u]),...items.filter(x=>x[1].startsWith('blob:')))
+select(0)
+}
+select(0);tick();$('info').textContent='尚未載入素材';$('mix').replaceChildren();$('presets').style.display='none'
+</script><script>
+(()=>{
+const el=id=>document.getElementById(id), val=id=>el(id).selectedIndex, put=(id,s)=>el(id).innerHTML=s,
+opts=(id,a)=>put(id,a.map(s=>'<option>'+s+'</option>').join('')),
+names='C D♭ D E♭ E F F♯ G A♭ A B♭ B'.split(' '),sh='CAGED',
+modes=['Ionian 大調','Dorian 多利安','Phrygian 弗里幾亞','Lydian 利底亞','Mixolydian 混合利底亞','Aeolian 自然小調','Locrian 洛克里亞'],
+major=[0,2,4,5,7,9,11],degrees='1 ♭2 2 ♭3 3 4 ♭5 5 ♭6 6 ♭7 7'.split(' ')
+opts('key',names);opts('shape',[...sh].map(x=>x+' 型'));opts('mode',modes)
+let ac,timer,number=false,k,notes,pattern,base,strings,start,lines
+function stop(){clearInterval(timer);if(ac)ac.close();ac=null;document.querySelectorAll('.lit').forEach(x=>x.classList.remove('lit'))}
+function tone(n,d=.5,vol=.12,delay=0){ac??=new AudioContext();let o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;o.type='triangle';o.frequency.value=440*2**((n-69)/12);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+function spell(step,i){let j=('CDEFGAB'.indexOf(names[k][0])+i)%7,d=(k+step-major[j]+18)%12-6;return 'CDEFGAB'[j]+(d<0?'♭':'♯').repeat(Math.abs(d))}
+function draw(){
+stop();k=val('key');let h=val('shape'),m=val('mode'),q=val('tune')
+strings=[40,45,50,55,59+q,64+q];start=(k+[0,3,5,8,10][h])%12
+pattern=major.map((_,i)=>(major[(i+m)%7]-major[m]+12)%12)
+notes=pattern.map(spell);let maj=major.map(spell)
+put('caption',names[k]+' · '+sh[h]+(q||m?' 型附近音域':' 型')+'　'+[0,2,4,6].map(i=>notes[i]).join('  '))
+let left=Math.max(0,start-1),s='<span>格</span>';for(let f=left;f<left+7;f++)s+='<small>'+f+'</small>'
+el('grid').style.gridTemplateColumns='22px repeat(7,1fr)'
+for(let i=5;i>=0;i--){s+='<small>'+names[strings[i]%12]+'</small>';for(let f=left;f<left+7;f++){
+let n=strings[i]+f,r=(n-k+120)%12,j=pattern.indexOf(r)
+s+='<div>'+(j<0?'':'<button data-n="'+n+'" class="'+(!j?'root':j%2?'':'on')+'">'+(number?(m===3&&r===6?'♯4':degrees[r]):notes[j])+'</button>')+'</div>'}}
+put('grid',s);el('grid').querySelectorAll('button').forEach(x=>x.onclick=()=>tone(+x.dataset.n))
+let grip=[[-1,3,2,0,1,0],[-1,0,2,2,2,0],[3,2,0,0,0,3],[0,2,2,1,0,0],[-1,-1,0,2,3,2]][h]
+put('grip',q?'全四度指板｜標準 CAGED 和弦指法需改寫。':m?'借用此把位找調式音。回到 Ionian 可看大三和弦指法。':'<strong>'+names[k]+' 大三和弦</strong>　⑥ → ①　'+grip.map(x=>x<0?'×':x+start).join(' · ')+'<small>× 不彈，0 空弦。可拆成三音練習。</small>')
+put('scale',notes.join(' · ')+'<br>'+pattern.map(r=>m===3&&r===6?'♯4':degrees[r]).join('　')+'<small>聽 '+['7 回到 1','大六度 6','降二度 ♭2','升四度 ♯4','降七度 ♭7','降六度 ♭6','降五度 ♭5'][m]+'，最後回主音。</small>')
+s='<b style="left:50%;top:50%">'+names[k]+'</b>';for(let i=0;i<12;i++){let a=i*Math.PI/6,j=i*7%12;s+='<button data-k="'+j+'" class="'+(j===k?'on':'')+'" style="left:'+(50+41*Math.sin(a))+'%;top:'+(50-41*Math.cos(a))+'%">'+names[j]+'</button>'}
+put('wheel',s);el('wheel').querySelectorAll('button').forEach(x=>x.onclick=()=>{el('key').selectedIndex=+x.dataset.k;draw()})
+put('family',names[k]+' 大調音階和弦 · 關係小調 '+maj[5]+'m<br>'+maj.map((x,i)=>x+['maj7','m7','m7','maj7','7','m7','m7♭5'][i]).join('　'))
+base=48+k;while(base<45+start)base+=12;while(base>54+start)base-=12
+lines=[[2,5,9,12,11,14,17,14,16,14,12,11,9,7,4,0],[5,9,12,9,5,7,11,5,4,7,11,7,4,2,0,4],[5,9,12,10,11,9,5,3,4,7,11,14,13,11,12,7]][val('lick')]
+let prev=2
+let tab=lines.map(r=>{let choices=strings.map((n,i)=>[i,base+r-n]).filter(([i,f])=>f>=left&&f<=left+6);if(!choices.length)throw Error('range');let cost=([i,f])=>Math.abs(f-start-2)+Math.abs(i-prev)*.6;let [i,f]=choices.sort((a,b)=>cost(a)-cost(b))[0];prev=i;return (6-i)+'/'+f})
+put('bars',[maj[1]+'m7',maj[4]+'7',maj[0]+'maj7',maj[0]+'maj7'].map((c,i)=>'<div><strong>'+c+'</strong><br>'+lines.slice(i*4,i*4+4).map(r=>maj[major.indexOf(r%12)]||names[(k+r)%12]).join('　')+'<small>'+tab.slice(i*4,i*4+4).join('　')+'</small></div>').join(''))
+put('tip',['聽第 1 小節末音下降半音，接到屬七和弦的三音。','第 2 小節最後一拍的七音，下降半音到主和弦三音。','最後一小節用上、下半音包圍主音，第三拍落地。'][val('lick')])
+}
+for(let id of ['key','shape','mode','tune','lick','backing'])el(id).onchange=draw
+el('deg').onclick=()=>{number=!number;draw()}
+el('hear').onclick=()=>{stop();pause();tone(36+k,5,.09);[...pattern,12,pattern[[6,5,1,3,6,5,4][val('mode')]],0].forEach((n,i)=>tone(48+k+n,.54,.14,i*.45))}
+el('tempo').oninput=()=>{stop();put('bpm',el('tempo').value+' BPM')};el('tempo').oninput()
+el('halt').onclick=stop
+el('go').onclick=()=>{stop();pause();let i=-4,d=60/el('tempo').value;function beat(){tone(i%4?81:88,.06,.055);if(i>=0){let j=i>>2;if(i%4===0){[...el('bars').children].forEach((x,h)=>x.classList.toggle('lit',h===j));[ [2,12,17,21],[7,11,17,21],[0,11,16,19],[0,11,16,19]][j].forEach(n=>tone(36+k+n,4*d,.07))}if(!val('backing'))tone(base+lines[i],d,.19)}i=(i+1)%16}beat();timer=setInterval(beat,d*1000)}
+v.addEventListener('play',stop)
+put('tasks',['3′ 找三個根音，唱出音名','4′ 分解和弦，接到隔壁一型','4′ 聽調式，唱出特色音再彈','6′ 示範兩輪，純伴奏三輪','3′ 改寫句尾，用手機錄一遍'].map(t=>'<div><input type=checkbox>'+t+'</div>').join('')+'<small>連續三輪不卡拍，下次加 5 BPM。</small>')
+try{el('log').textContent=localStorage.jimJazz||''}catch{}
+el('save').onclick=()=>{let x=[new Date().toLocaleDateString(),names[k],sh[val('shape')]+'型',modes[val('mode')].split(' ')[0],'句'+(val('lick')+1),el('bpm').textContent,el('tasks').querySelectorAll(':checked').length+'/5'].join(' ');el('log').textContent=x+'\n'+el('log').textContent;try{localStorage.jimJazz=el('log').textContent}catch{alert('目前瀏覽器僅暫存於本頁')}}
+draw()
+})()
+</script>
+<style>
+a{color:var(--g)}#shelf{margin-bottom:18px}#results{max-height:260px;overflow:auto}#results a{display:block;padding:10px 0;border-bottom:1px solid #39413c;text-decoration:none}#query{min-width:0;flex:1;width:100%}#shelf iframe{width:100%;aspect-ratio:16/9;border:0}#lab,#shelf{overflow-wrap:anywhere}#shelf a:hover{text-decoration:underline}#lab input[type=range]{max-width:100%}
+</style>
+<section id=shelf>
+<h2>05　影片庫 ｜ YouTube × Score Hub</h2>
+<p>Min Sen Liang · Monday Lick #4　<a target=_blank rel=noopener href="https://www.youtube.com/results?search_query=Min+Sen+Liang+Monday+Lick+4">搜尋原片（待核對）↗</a></p>
+<p>G♯m7 → Bmaj7，共同音是 B、D♯、F♯。先用這三音彈十六分音符，換和弦時從 G♯ 上行到 A♯，聽大七度的色彩。此為延伸練習。</p>
+<button id=gs>在指板看 G♯ 小調（等音 A♭）</button>
+<p>上一支 · 全四度調弦　<a href="https://www.youtube.com/results?search_query=newlifedeadman+全四度+吉他" target=_blank rel=noopener>搜尋原片（待核對）↗</a></p>
+<div class=row><input type=text id=query placeholder="貼 YouTube 網址或輸入關鍵字"><button id=findYT>搜尋 YouTube ↗</button></div>
+<p id=hits></p><div id=screen></div><div id=results></div>
+<small>貼上影片網址可在此載入，搜尋按鈕會另開 YouTube。影片若限制嵌入，請用原站連結。A–B 循環適用於上方匯入的本機影片。</small>
+</section>
+<script src="./data/lick-radar.local.js"></script>
+<script>
+(()=>{
+const q=$('query'),list=$('results'),screen=$('screen')
+const videos=[
+['KWM4_d3mguM','全四度調弦 · Tom Quayle'],
+['WwQU7Drcn0A','CAGED · 五種基本指型'],
+['65s8eIkfwNg','CAGED · 串連整個指板'],
+['PyHXN3Vxhz4','爵士 ii–V–I · 琶音即興'],
+['5hmSQuMIf-w','爵士 ii–V–I · 獨奏練習'],
+['oVDMzKTjjew','小調五聲音階 · 跟彈練習'],
+['afp94idJMpE','G♯m · 搖滾抒情伴奏']
+]
+function idOf(url){return String(url).match(/(?:^|\/\/|\.)(?:youtu\.be\/|youtube\.com\/(?:watch\?[^#]*?v=|shorts\/|embed\/|live\/))([\w-]{11})(?![\w-])/)?.[1]}
+for(let x of window.__LICK_RADAR__?.items||[]){let id=idOf(x.url);if(id&&!videos.some(a=>a[0]===id))videos.push([id,x.title+' · '+x.source])}
+function show(id){pause();$('halt').click();let f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id;f.allowFullscreen=true;f.title='YouTube';screen.replaceChildren(f);screen.scrollIntoView({block:'nearest'})}
+function draw(){let s=q.value.trim(),id=idOf(s);list.replaceChildren();screen.replaceChildren()
+let rows=id?[[id,'貼上的影片']]:videos.filter(x=>x[1].toLowerCase().includes(s.toLowerCase()))
+$('hits').textContent=rows.length+' 部 · 前七筆預設為延伸教材，其餘來自原有雷達。'
+for(let [key,title] of rows){let a=document.createElement('a');a.href='https://www.youtube.com/watch?v='+key;a.target='_blank';a.rel='noopener';a.textContent=title+' ↗';let b=document.createElement('button');b.textContent='面板播放';b.onclick=()=>show(key);list.append(a,b)}
+if(id)show(id)}
+q.oninput=draw;draw()
+$('findYT').onclick=()=>window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q.value.trim()||'guitar jazz lick CAGED'),'_blank','noopener')
+$('gs').onclick=()=>{$('key').selectedIndex=8;$('mode').selectedIndex=5;$('shape').selectedIndex=3;$('key').onchange();$('lab').scrollIntoView()}
+})()
+</script>
+</html>
