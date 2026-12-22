@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jim 練習總面板</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#14100d;color:#f3ead9}
+header{padding:20px 16px 8px}h1{margin:0;font-size:26px}.sub{color:#c9b896;font-size:13px;margin-top:4px}
+nav{display:flex;gap:8px;padding:12px 16px;position:sticky;top:0;background:#14100d;z-index:5;overflow-x:auto}
+nav button{flex:1;min-width:76px;padding:10px 6px;border-radius:999px;border:1px solid #57452c;background:#241b12;color:#f3ead9;font-size:15px;cursor:pointer}
+nav button.on{background:#e8a33d;color:#241505;font-weight:700}
+main{padding:0 16px 40px;max-width:860px;margin:auto}section{display:none}section.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{background:linear-gradient(160deg,#2b2013,#1d150d);border:1px solid #57452c;border-radius:16px;padding:16px}
+.card h3{margin:6px 0}.big{font-size:34px}.muted{color:#c9b896;font-size:13px;line-height:1.6}
+.ring{width:110px;height:110px;margin:auto;display:block}
+.bar{height:10px;background:#3a2c1a;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#e8a33d;width:0}
+label.chk{display:flex;gap:10px;align-items:flex-start;background:#21180f;border:1px solid #46351f;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:#e8a33d;flex:none}
+button.act{background:#e8a33d;color:#241505;border:0;border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
+button.ghost{background:transparent;color:#f3ead9;border:1px solid #8a6d42}
+input[type=range]{width:100%;accent-color:#e8a33d}
+.beats{display:flex;gap:6px;margin:12px 0}.beats i{flex:1;height:34px;border-radius:8px;background:#332613;display:flex;align-items:center;justify-content:center;font-style:normal;color:#c9b896}
+.beats i.hit{background:#e8a33d;color:#241505;font-weight:800}
+.game{background:radial-gradient(circle at 50% 30%,#5a3a16,#191008 70%);border:2px solid #e8a33d;border-radius:18px;padding:18px;text-align:center}
+.game .combo{color:#ffd98a;font-weight:800;letter-spacing:2px}.game .perfect{font-size:30px;font-weight:900;color:#7ee2a0}
+.fret{width:100%;height:auto;background:#1d150d;border-radius:12px}
+.cof{width:min(300px,86vw);display:block;margin:auto}
+.en{font-size:19px;line-height:1.55}.timer{font-size:44px;font-weight:800;text-align:center}
+@media(max-width:480px){h1{font-size:22px}.big{font-size:28px}}
+</style></head><body>
+<header><h1>Jim 練習總面板</h1><div class="sub">吉他爵士 · 跳舞 · 英文口說 — GitHub 靜態版，勾選存在此瀏覽器</div></header>
+<nav>
+<button data-t="today" class="on">今日總覽</button><button data-t="guitar">吉他爵士</button>
+<button data-t="dance">跳舞</button><button data-t="english">英文口說</button></nav>
+<main>
+<section id="today" class="on">
+<svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#3a2c1a" stroke-width="12"/>
+<circle id="ringArc" cx="60" cy="60" r="50" fill="none" stroke="#e8a33d" stroke-width="12" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)"/>
+<text id="ringTxt" x="60" y="67" text-anchor="middle" fill="#f3ead9" font-size="22" font-weight="800">0%</text></svg>
+<p class="muted" style="text-align:center">今日完成度（依下方勾選）</p>
+<div class="grid">
+<div class="card"><div class="big">🎸</div><h3>吉他爵士 15 分</h3><p class="muted">轉位琶音 3 分 · 聽 F/F# 4 分 · 跟彈 5 分 · 自評 3 分</p></div>
+<div class="card"><div class="big">🕺</div><h3>跳舞 15 分</h3><p class="muted">今日 4 招輪替，八拍跟節拍器踩滿兩輪不中斷</p></div>
+<div class="card"><div class="big">Aa</div><h3>英文口說 15 分</h3><p class="muted">跟讀 5 分 · 情境 5 分 · 60 秒輸出 5 分</p></div>
+</div>
+<h3>今日勾選</h3><div id="todayList"></div>
+</section>
+
+<section id="guitar">
+<div class="game"><div class="combo">TAB GAME · Dm9 → G13 → Cmaj9</div><div class="perfect">PERFECT</div>
+<p class="muted">只動一音 C→B · 16 拍跟彈（影片版在 Muse 雲端總面板）</p>
+<div class="beats" id="gBeats"></div></div>
+<h3>Dm7 指板點圖（根音橘 · 三音綠 · 七音藍）</h3>
+<svg class="fret" viewBox="0 0 640 210" id="fretSvg" role="img" aria-label="Dm7 fretboard"></svg>
+<h3>五度圈（點調看 ii–V–I）</h3>
+<svg class="cof" viewBox="0 0 300 300" id="cofSvg"></svg>
+<p id="cofOut" class="en" style="text-align:center">點一個調</p>
+<h3>今日任務</h3><div id="guitarList"></div>
+<p class="muted">深度練習（轉調、Real Book 20 首、伴奏型態）在 Muse 雲端爵士練習面板；舊 GitHub 練習室 practice.html 已整合進去。</p>
+</section>
+
+<section id="dance">
+<div class="game"><div class="combo">FOOTWORK VOL.1 · COMBO ×32</div><div class="perfect">Básico → Diagonal → Cross → 轉圈</div>
+<p class="muted">遊戲介面跟跳影片（16 秒）在 Muse 雲端總面板；這裡用拍點圖跟踩</p>
+<div class="beats" id="dBeats"></div></div>
+<h3>節拍器 <span id="bpmTxt">90</span> BPM</h3>
+<input type="range" id="bpm" min="60" max="140" value="90">
+<button class="act" id="metroBtn">開始節拍器</button>
+<h3>單人 14 招</h3><div id="soloList"></div>
+<h3>雙人 14 招</h3><div id="pairList"></div>
+</section>
+
+<section id="english">
+<div class="card"><h3>聽 → 跟讀 → 情境 → 輸出</h3><p class="muted">先聽原句，跟著唸到順，再換情境自己講，最後 60 秒不中斷輸出。</p></div>
+<h3>今日跟讀</h3><div id="enList"></div>
+<h3>60 秒輸出</h3>
+<p class="en" id="prompt">Talk about a café you like and why.</p>
+<div class="timer" id="timer">60</div>
+<button class="act" id="timerBtn">開始 60 秒</button>
+<button class="act ghost" id="promptBtn">換題目</button>
+<h3>情境句</h3><div id="sceneList"></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store=JSON.parse(localStorage.getItem('practiceHub')||'{}');
+function save(){localStorage.setItem('practiceHub',JSON.stringify(store));ring()}
+function ring(){const all=$$('input[type=checkbox]');const done=all.filter(c=>c.checked).length;
+const p=all.length?Math.round(done/all.length*100):0;
+$('#ringArc').style.strokeDashoffset=314*(1-p/100);$('#ringTxt').textContent=p+'%'}
+function checks(el,items,prefix){el.innerHTML=items.map((t,i)=>{const id=prefix+i;
+return `<label class="chk"><input type="checkbox" id="${id}" ${store[id]?'checked':''}><span>${t}</span></label>`}).join('');
+el.querySelectorAll('input').forEach(c=>c.onchange=()=>{store[c.id]=c.checked;save()})}
+checks($('#todayList'),['🎸 吉他：跟彈兩輪不中斷','🕺 跳舞：今日 4 招各踩 2 個八拍','Aa 英文：跟讀 5 句＋60 秒輸出'],'today');
+checks($('#guitarList'),['三和弦轉位（1-2-3 / 2-3-4 弦組）','Dm7–G7–Cmaj7 琶音全指板','Guide tone 3–7 連線（任一調）','盲聽 F / F# 五題對四題'],'gtr');
+const solo=['Básico 基本步 ←→','Diagonal 斜步 ↗↙','Cross 交叉步 ✕','轉圈 360° ↻','前後基本 ↑↓','Box 方塊步 ▢','原地基本 ●','V 步 V','Zigzag 之字 〰','基本串連 ⛓','Salsa Basic on2','Suzy Q','Cross-over','Pachanga'];
+const pair=['雙人基本','女生右轉 ↻','Cross Body 換位 ⇄','Media','Mantón','Salida','雙人 combo','Sensual 開場','Onda 波浪','Hammerlock','舞會 social 串連','Salsa CBL','Inside Turn','Copa'];
+checks($('#soloList'),solo.map(s=>s+'（8 拍）'),'solo');
+checks($('#pairList'),pair.map(s=>s+'（8 拍）'),'pair');
+const enSentences=["I was wondering if you had a table for two.","It depends on how busy it gets tonight.","What I mean is, the light here is perfect.","Could I get this to go, please?","That sounds good to me."];
+$('#enList').innerHTML=enSentences.map((s,i)=>`<div class="card" style="margin:8px 0"><p class="en">${s}</p>
+<button class="act" onclick="speak(${i},0.75)">慢速聽</button><button class="act ghost" onclick="speak(${i},1)">正常聽</button>
+<label class="chk"><input type="checkbox" id="en${i}" ${store['en'+i]?'checked':''}><span>跟讀順了</span></label></div>`).join('');
+$$('#enList input').forEach(c=>c.onchange=()=>{store[c.id]=c.checked;save()});
+window.speak=(i,r)=>{const u=new SpeechSynthesisUtterance(enSentences[i]);u.lang='en-US';u.rate=r;speechSynthesis.cancel();speechSynthesis.speak(u)};
+checks($('#sceneList'),['咖啡廳：Can I sit by the window?','爵士現場：Who is playing tonight?','展覽：This one really stays with me.','攝影：Mind if I take a photo here?'],'scene');
+$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.toggle('on',x===b));
+$$('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t))});
+['gBeats','dBeats'].forEach(id=>{$('#'+id).innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<i>${n}</i>`).join('')});
+// fretboard Dm7: strings high->low E B G D A E, frets 0-12, notes D F A C
+(function(){const open=[64,59,55,50,45,40],names=['E','B','G','D','A','E'];
+const role={2:['#e8a33d','R'],5:['#7ee2a0','3'],9:['#f3ead9','5'],0:['#7ab8e2','7']};let h='';
+for(let f=0;f<=12;f++){const x=50+f*46;h+=`<line x1="${x}" y1="20" x2="${x}" y2="170" stroke="#57452c"/><text x="${x}" y="195" fill="#c9b896" font-size="12" text-anchor="middle">${f}</text>`}
+open.forEach((m,s)=>{const y=20+s*30;h+=`<line x1="50" y1="${y}" x2="602" y2="${y}" stroke="#8a6d42"/><text x="24" y="${y+4}" fill="#f3ead9" font-size="13">${names[s]}</text>`;
+for(let f=0;f<=12;f++){const pc=(m+f)%12;if(role[pc])h+=`<circle cx="${50+f*46}" cy="${y}" r="11" fill="${role[pc][0]}"/><text x="${50+f*46}" y="${y+4}" font-size="10" font-weight="800" text-anchor="middle" fill="#241505">${role[pc][1]}</text>`}});
+$('#fretSvg').innerHTML=h})();
+// circle of fifths
+(function(){const keys=['C','G','D','A','E','B','F#','Db','Ab','Eb','Bb','F'];
+const ii={C:'Dm7–G7–Cmaj7',G:'Am7–D7–Gmaj7',D:'Em7–A7–Dmaj7',A:'Bm7–E7–Amaj7',E:'F#m7–B7–Emaj7',B:'C#m7–F#7–Bmaj7','F#':'G#m7–C#7–F#maj7',Db:'Ebm7–Ab7–Dbmaj7',Ab:'Bbm7–Eb7–Abmaj7',Eb:'Fm7–Bb7–Ebmaj7',Bb:'Cm7–F7–Bbmaj7',F:'Gm7–C7–Fmaj7'};
+$('#cofSvg').innerHTML=keys.map((k,i)=>{const a=i*Math.PI/6-Math.PI/2,x=150+112*Math.cos(a),y=150+112*Math.sin(a);
+return `<g onclick="cofPick('${k}')" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="27" fill="#2b2013" stroke="#e8a33d"/><text x="${x}" y="${y+6}" text-anchor="middle" fill="#f3ead9" font-weight="800">${k}</text></g>`}).join('')
++'<text x="150" y="156" text-anchor="middle" fill="#c9b896">五度圈</text>';
+window.cofPick=k=>{$('#cofOut').textContent=k+' 調 ii–V–I：'+ii[k]}})();
+// metronome
+let metro=null,beat=0,audio=null;
+$('#bpm').oninput=e=>$('#bpmTxt').textContent=e.target.value;
+$('#metroBtn').onclick=()=>{if(metro){clearInterval(metro);metro=null;$('#metroBtn').textContent='開始節拍器';return}
+audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+const tick=()=>{const cells=$$('#dBeats i');cells.forEach((c,i)=>c.classList.toggle('hit',i===beat%8));
+const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=beat%8===0?1200:800;
+g.gain.setValueAtTime(.18,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.07);
+o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.08);beat++};
+tick();metro=setInterval(tick,60000/ +$('#bpm').value);$('#metroBtn').textContent='停止';
+$('#bpm').onchange=()=>{if(metro){$('#metroBtn').click();$('#metroBtn').click()}}};
+// 60s timer
+let tInt=null;const prompts=['Talk about a café you like and why.','Describe your favorite jazz night.','Talk about a photo you took recently.','What did you practice this week?'];
+let pi=0;$('#promptBtn').onclick=()=>{$('#prompt').textContent=prompts[++pi%prompts.length]};
+$('#timerBtn').onclick=()=>{let s=60;$('#timer').textContent=s;clearInterval(tInt);
+tInt=setInterval(()=>{$('#timer').textContent=--s;if(s<=0){clearInterval(tInt);$('#timer').textContent='完成 ✓'}},1000)};
+ring();
+</script></body></html>
